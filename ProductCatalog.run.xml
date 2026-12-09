@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="ProductCatalog" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="ALTERNATIVE_JRE_PATH" value="temurin-25" />
+    <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <envs>
+      <env name="SPRING_MONGODB_URI" value="mongodb://localhost:27017/product_catalog?replicaSet=rs0&amp;directConnection=true" />
+    </envs>
+    <module name="product-catalog.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.algaworks.algashop.product.catalog.ProductCatalogApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
