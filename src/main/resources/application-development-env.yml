@@ -1,6 +1,7 @@
 spring:
   config:
     import:
+      - aws-secretsmanager:/secret/algashop/product-catalog/aws-s3?prefix=catalog.secrets.
       - aws-secretsmanager:/secret/algashop/product-catalog/redis-password?prefix=catalog.secrets.
       - aws-parameterstore:/config/algashop/product-catalog?prefix=catalog.params
       - aws-parameterstore:/config/algashop/shared?prefix=shared.params
@@ -48,3 +49,11 @@ algashop:
   storage:
     s3:
       bucket-name: ${catalog.params.storage.bucket-name}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka
+  instance:
+    instance-id: ${random.uuid}
+    prefer-ip-address: true
