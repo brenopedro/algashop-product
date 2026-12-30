@@ -35,9 +35,12 @@ spring:
 
 logging:
   level:
-    org.mongodb.driver.protocol.command: DEBUG
+    #    org.mongodb.driver.protocol.command: DEBUG
     #    org.mongodb.driver.protocol.query: DEBUG
     #    org.mongodb.driver.connection: DEBUG
+    com.netflix.discovery.DiscoveryClient: OFF
+    com.netflix.discovery: OFF
+    com.netflix.eureka: OFF
     org.mongodb.driver.cluster: OFF
 
 algashop:
@@ -53,7 +56,7 @@ algashop:
 eureka:
   client:
     service-url:
-      defaultZone: http://service-registry:8761/eureka
+      defaultZone: ${shared.params.service-registry-url}/eureka
     healthcheck:
       enabled: true
   instance:
